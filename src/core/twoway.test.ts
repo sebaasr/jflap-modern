@@ -50,6 +50,14 @@ const looping = EXAMPLES.find((e) => e.title.includes("loops"))!.machine!;
 // ---------------------------------------------------------------- simulator
 
 describe("two-way FA simulation", () => {
+  it("checks the first and last symbols, including one-letter inputs", () => {
+    const m = EXAMPLES.find((e) => e.title === "First and last symbols match")!.machine!;
+    for (const w of ["a", "b", "aa", "bb", "aba", "bab", "abba", "baab"])
+      expect([w, accepts(m, w)]).toEqual([w, true]);
+    for (const w of ["", "ab", "ba", "abb", "baa", "abab"])
+      expect([w, accepts(m, w)]).toEqual([w, false]);
+  });
+
   it("accepts by entering a final state, wherever the head is", () => {
     const m = kthFromEnd(3);
     expect(accepts(m, "abaab")).toBe(true); // ...a a b: 3rd from the end is a
@@ -210,6 +218,7 @@ describe("crossing sequences", () => {
 
 describe("two-way exercises", () => {
   const solutions: Record<string, Machine> = {
+    "2dfa-first-last": EXAMPLES.find((e) => e.title === "First and last symbols match")!.machine!,
     "2dfa-4th-last": kthFromEnd(4),
     "2dfa-two-passes": (() => {
       const ts: T[] = [["a0", "a0", "⊢", "R"]];
@@ -243,6 +252,7 @@ describe("two-way exercises", () => {
 
   it("reference languages match their descriptions", () => {
     const desc: Record<string, (w: string) => boolean> = {
+      "2dfa-first-last": (w) => w.length > 0 && w[0] === w[w.length - 1],
       "2dfa-4th-last": (w) => w.length >= 4 && w[w.length - 4] === "a",
       "2dfa-two-passes": (w) => (w.split("a").length - 1) % 4 === 0 && (w.split("b").length - 1) % 5 === 0,
       "2dfa-second-eq": (w) => w.length >= 2 && w[1] === w[w.length - 2],
