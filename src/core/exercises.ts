@@ -263,6 +263,18 @@ export const EXERCISES: Exercise[] = [
 // ------------------------------------------------------------- two-way automata
 EXERCISES.push(
   {
+    id: "2dfa-first-last",
+    kind: "2dfa",
+    topic: "Two-way DFA",
+    title: "First and last symbols match",
+    prompt: "Build a two-way DFA over {a, b} that accepts exactly the nonempty strings whose first and last symbols are the same. Reject the empty string.",
+    alphabet: ["a", "b"],
+    difficulty: 1,
+    hint: "Remember the first letter in your state, scan right to ⊣, then move left and compare the last letter.",
+    reference: fromRegex("a+b+a(a+b)*a+b(a+b)*b"),
+    maxStates: 6,
+  },
+  {
     id: "2dfa-4th-last",
     kind: "2dfa",
     topic: "Two-way DFA",

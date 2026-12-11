@@ -352,6 +352,39 @@ export const EXAMPLES: Example[] = [
     ),
   },
   {
+    title: "First and last symbols match",
+    topic: "Two-way DFA",
+    blurb: "Remember the first symbol, scan to ⊣, then step left to check the last. Try abba, bab and ab.",
+    machine: build(
+      "2fa",
+      [
+        ["start", 120, 260, "i"],
+        ["scan a", 340, 150],
+        ["scan b", 340, 370],
+        ["last a", 580, 150],
+        ["last b", 580, 370],
+        ["accept", 800, 260, "f"],
+      ],
+      [
+        ["start", "start", "⊢", "R"],
+        ["start", "scan a", "a", "R"],
+        ["start", "scan b", "b", "R"],
+        ["scan a", "scan a", "a", "R"],
+        ["scan a", "scan a", "b", "R"],
+        ["scan b", "scan b", "a", "R"],
+        ["scan b", "scan b", "b", "R"],
+        ["scan a", "last a", "⊣", "L"],
+        ["scan b", "last b", "⊣", "L"],
+        ["last a", "accept", "a", "R"],
+        ["last b", "accept", "b", "R"],
+      ],
+      "This 2DFA accepts nonempty strings whose first and last symbols match. " +
+        "The first symbol chooses a scan state. At ⊣ the head moves left one cell to inspect the last symbol. " +
+        "An unmatched symbol or empty input is rejected because no transition is available. " +
+        "Try a, b, abba and bab (accept), then ab, ba and ε (reject).",
+    ),
+  },
+  {
     title: "Rising-edge detector",
     topic: "Mealy machine",
     blurb: "Outputs 1 exactly when the input goes from 0 to 1.",
